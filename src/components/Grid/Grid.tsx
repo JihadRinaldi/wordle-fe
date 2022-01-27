@@ -1,11 +1,13 @@
+import React from 'react'
+import styled from 'styled-components';
 import { TOTAL_ROW } from '../../constants';
 import EmptyRow from './EmptyRow';
 import InputRow from './InputRow';
 import GuessedRow from './GuessedRow';
 
-type Props = {
-  guesses: string[]
-  currentGuess: string
+interface Props {
+  guesses: string[];
+  currentGuess: string;
 }
 
 const Grid = ({ guesses, currentGuess }: Props) => {
@@ -14,7 +16,7 @@ const Grid = ({ guesses, currentGuess }: Props) => {
     guesses.length < emptyRows ? Array.from(Array(emptyRows - guesses.length)) : []
 
   return (
-    <div>
+    <GridContainer>
       {guesses.map((guess, idx) => (
         <GuessedRow guess={guess} key={idx} />
       ))}
@@ -22,9 +24,13 @@ const Grid = ({ guesses, currentGuess }: Props) => {
       {empties.map((_, i) => (
         <EmptyRow key={i} />
       ))}
-    </div>
+    </GridContainer>
   )
 }
+
+const GridContainer = styled.div`
+  margin-top: 1.5rem;
+`;
 
 
 export default Grid

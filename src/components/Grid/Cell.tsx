@@ -1,10 +1,11 @@
+import React from 'react'
 import styled from 'styled-components';
-import { CHAR_TYPE } from '../../interfaces'
+import { T_CHAR_STATUS } from '../../constants'
 import { COLOR_STATUS, COLOR } from '../../constants/theme.constant'
 
 interface Props {
   value?: string
-  status?: CHAR_TYPE
+  status?: T_CHAR_STATUS
 }
 
 export const Cell = ({ value, status }: Props) => {
@@ -15,7 +16,7 @@ export const Cell = ({ value, status }: Props) => {
 }
 
 interface IGridProps {
-  status: CHAR_TYPE | undefined
+  status: T_CHAR_STATUS | undefined
 }
 
 const CellStyled = styled.div<IGridProps>`

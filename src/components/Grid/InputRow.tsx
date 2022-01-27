@@ -1,8 +1,8 @@
 import { Cell } from './Cell'
 import { RowStyled } from '../../styles'
 
-type Props = {
-  guess: string
+interface Props {
+  guess: string;
 }
 
 const InputRow = ({ guess }: Props) => {
