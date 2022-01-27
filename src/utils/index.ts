@@ -1,10 +1,9 @@
 import { CHAR_STATUS, T_CHAR_STATUS } from '../constants';
-import { getWordSolution } from './words';
 
 export const getCharStatus = (
-  guesses: string[]
+  guesses: string[],
+  solution: string
 ): { [key: string]: T_CHAR_STATUS } => {
-  const solution = getWordSolution();
   const charObj: { [key: string]: T_CHAR_STATUS } = {};
 
   guesses.forEach(word => {
@@ -26,8 +25,10 @@ export const getCharStatus = (
   return charObj;
 };
 
-export const getGuessedStatus = (guess: string): T_CHAR_STATUS[] => {
-  const solution = getWordSolution();
+export const getGuessedStatus = (
+  guess: string,
+  solution: string
+): T_CHAR_STATUS[] => {
   const splitSolution = solution.split('');
   const splitGuess = guess.split('');
 

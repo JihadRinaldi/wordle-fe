@@ -4,10 +4,11 @@ import { getGuessedStatus } from '../../utils'
 
 interface Props {
   guess: string;
+  solution: string;
 }
 
-const GuessedRow = ({ guess }: Props) => {
-  const status = getGuessedStatus(guess);
+const GuessedRow = ({ guess, solution }: Props) => {
+  const status = getGuessedStatus(guess, solution);
 
   return (
     <RowStyled>

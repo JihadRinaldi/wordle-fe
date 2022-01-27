@@ -9,10 +9,11 @@ interface Props {
   onDelete: () => void;
   onEnter: () => void;
   guesses: string[];
+  solution: string;
 }
 
-const Keyboard = ({ onChar, onDelete, onEnter, guesses }: Props) => {
-  const charStatuses = getCharStatus(guesses)
+const Keyboard = ({ onChar, onDelete, onEnter, guesses, solution }: Props) => {
+  const charStatuses = getCharStatus(guesses, solution)
 
   const onClick = (value: T_ELIGIBLE_KEY) => {
     if (value === 'ENTER') {
